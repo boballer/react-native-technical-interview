@@ -2,10 +2,11 @@ import React from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
+import {StatusBar} from 'expo-status-bar';
 
-import {TasksProvider} from './contexts/TasksContext';
-import HomeScreen from './screens/HomeScreen';
-import TaskDetailScreen from './screens/TaskDetailScreen';
+import {TasksProvider} from './src/contexts/TasksContext';
+import HomeScreen from './src/screens/HomeScreen';
+import TaskDetailScreen from './src/screens/TaskDetailScreen';
 
 export type RootStackParamList = {
   Home: undefined;
@@ -17,6 +18,7 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 function App(): React.JSX.Element {
   return (
     <SafeAreaProvider>
+      <StatusBar style="light" />
       <TasksProvider>
         <NavigationContainer>
           <Stack.Navigator

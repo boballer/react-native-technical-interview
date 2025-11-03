@@ -2,33 +2,50 @@
 
 ## 🎯 Objective
 
-Build a functional Task Management mobile app using React Native and TypeScript. You have **45 minutes** to implement the core features outlined below. You're encouraged to use AI tools (like Cursor) to help with implementation.
+Build a functional Task Management mobile app using React Native and TypeScript. You have **45 minutes** to implement the core features. You're encouraged to use AI tools (like Cursor) to help with implementation.
+
+## 🚀 Getting Started
+
+### Option 1: Expo Snack (Recommended - Zero Setup)
+
+1. **Open the Snack URL** provided by your interviewer
+2. Start coding! Edit in the browser, test on simulator/device
+3. **Want your IDE?** Click "Download" in Snack and run locally (see Option 2)
+
+**For Interviewers:** Push this repo to GitHub, then use Snack's "Import git repository" feature - it's automatic!
+
+### Option 2: Local Development
+
+```bash
+npm install
+npx expo start
+# Press 'i' for iOS, 'a' for Android, or scan QR code
+```
 
 ## 📋 Requirements
 
 ### Core Features (Must Have)
 
 1. **Task CRUD Operations**
-   - ✅ Create new tasks with title, description, priority, and optional due date
-   - ✅ Read/list all tasks with filtering and sorting
-   - ✅ Update existing tasks (edit all fields)
-   - ✅ Delete tasks with confirmation
+   - Create new tasks with title, description, priority, and optional due date
+   - Read/list all tasks with filtering and sorting
+   - Update existing tasks (edit all fields)
+   - Delete tasks with confirmation
 
 2. **Task Management**
-   - ✅ Mark tasks as complete/incomplete
-   - ✅ Filter tasks by search query (title/description)
-   - ✅ Sort tasks by priority (high → medium → low) and then by due date
-   - ✅ Display priority indicators with visual styling
+   - Mark tasks as complete/incomplete
+   - Filter tasks by search query (title/description)
+   - Sort tasks by priority (high → medium → low) and then by due date
+   - Display priority indicators with visual styling
 
 3. **Persistence**
-   - ✅ Save tasks to AsyncStorage
-   - ✅ Load tasks on app launch
+   - Save tasks to AsyncStorage
+   - Load tasks on app launch
 
 4. **User Interface**
-   - ✅ Clean, modern UI following Material Design principles
-   - ✅ Task list with proper styling based on completion status
-   - ✅ Task detail screen with edit functionality
-   - ✅ Responsive design that works on different screen sizes
+   - Clean, modern UI following Material Design principles
+   - Task list with proper styling based on completion status
+   - Task detail screen with edit functionality
 
 ### Nice to Have (Bonus Points)
 
@@ -36,57 +53,27 @@ Build a functional Task Management mobile app using React Native and TypeScript.
 - Loading states
 - Error handling
 - Animations/transitions
-- Unit tests for key functions
 - Accessibility improvements
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18+ installed
-- React Native development environment set up ([follow this guide](https://reactnative.dev/docs/environment-setup))
-- iOS Simulator (Mac) or Android Emulator
-
-### Installation
-
-> **Note**: If the `ios/` and `android/` folders are missing, you'll need to initialize a React Native project first. See `SETUP.md` for instructions.
-
-```bash
-# Install dependencies
-npm install
-
-# For iOS (Mac only)
-cd ios && pod install && cd ..
-
-# Start Metro bundler
-npm start
-
-# Run on iOS
-npm run ios
-
-# Run on Android
-npm run android
-```
 
 ## 📁 Project Structure
 
 ```
+App.tsx                    # Main app component with navigation (entry point)
 src/
-├── App.tsx                 # Main app component with navigation
 ├── components/
-│   └── TaskItem.tsx       # Task list item component (partially implemented)
+│   └── TaskItem.tsx      # Task list item component (TODO: implement styling)
 ├── contexts/
-│   └── TasksContext.tsx   # Task state management (TODO: implement CRUD)
+│   └── TasksContext.tsx  # Task state management (TODO: implement CRUD)
 ├── screens/
-│   ├── HomeScreen.tsx     # Task list screen (TODO: implement features)
+│   ├── HomeScreen.tsx    # Task list screen (TODO: implement features)
 │   └── TaskDetailScreen.tsx # Task detail/edit screen (TODO: implement)
 └── types/
-    └── index.ts           # TypeScript type definitions
+    └── index.ts          # TypeScript type definitions
 ```
 
 ## ✅ What's Already Done
 
-- ✅ Project setup with TypeScript
+- ✅ Project setup with Expo and TypeScript
 - ✅ Navigation structure (React Navigation)
 - ✅ Basic UI components and styling
 - ✅ TypeScript types and interfaces
@@ -108,14 +95,14 @@ src/
 
 - Filter tasks based on `searchQuery` (search in title and description)
 - Sort tasks by priority, then by due date
-- Implement `handleAddTask()` to create new tasks (use Alert.prompt or a form)
+- Implement `handleAddTask()` to create new tasks
 
 ### 3. TaskDetailScreen (`src/screens/TaskDetailScreen.tsx`)
 
 - Create editable form fields for all task properties
 - Implement save functionality
 - Implement delete with confirmation dialog
-- Add priority selector (dropdown or buttons)
+- Add priority selector
 
 ### 4. TaskItem (`src/components/TaskItem.tsx`)
 
@@ -150,23 +137,6 @@ src/
 - **UI/UX**: Is the interface intuitive and visually appealing?
 - **Error Handling**: Are edge cases handled gracefully?
 
-## 💡 Tips
-
-- Start with the Context implementation (core functionality)
-- Test incrementally as you build
-- Don't overthink the design - functionality first
-- Use AI tools for boilerplate but understand the code
-- Ask questions if requirements are unclear
-
-## 🐛 Troubleshooting
-
-If you encounter issues:
-
-- **Metro bundler issues**: `npm start -- --reset-cache`
-- **iOS build issues**: `cd ios && pod install && cd ..`
-- **Type errors**: Run `npm run type-check` to see all TypeScript errors
-
 ---
 
 **Good luck! 🚀**
-

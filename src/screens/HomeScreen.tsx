@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
-import {RootStackParamList} from '../App';
+import {RootStackParamList} from '../../App';
 import {useTasks} from '../contexts/TasksContext';
 import {Task} from '../types';
 import TaskItem from '../components/TaskItem';
