@@ -17,7 +17,7 @@ const STORAGE_KEY = '@tasks';
 
 export const TasksProvider: React.FC<{children: ReactNode}> = ({children}) => {
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   // TODO: Implement loadTasks function to load from AsyncStorage on mount
   // TODO: Implement saveTasks function to persist to AsyncStorage

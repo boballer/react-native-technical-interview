@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,14 +7,15 @@ import {
   StyleSheet,
   TextInput,
   Alert,
+  Platform,
 } from 'react-native';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
-import {RootStackParamList} from '../../App';
-import {useTasks} from '../contexts/TasksContext';
-import {Task} from '../types';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../../App';
+import { useTasks } from '../contexts/TasksContext';
+import { Task } from '../types';
 import TaskItem from '../components/TaskItem';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 type HomeScreenNavigationProp = NativeStackNavigationProp<
   RootStackParamList,
@@ -23,7 +24,8 @@ type HomeScreenNavigationProp = NativeStackNavigationProp<
 
 const HomeScreen = () => {
   const navigation = useNavigation<HomeScreenNavigationProp>();
-  const {tasks, addTask, toggleTaskComplete, deleteTask, loading} = useTasks();
+  const { tasks, addTask, toggleTaskComplete, deleteTask, loading } =
+    useTasks();
   const [searchQuery, setSearchQuery] = useState('');
   const [showAddTask, setShowAddTask] = useState(false);
 
@@ -39,7 +41,7 @@ const HomeScreen = () => {
   };
 
   const handleTaskPress = (task: Task) => {
-    navigation.navigate('TaskDetail', {taskId: task.id});
+    navigation.navigate('TaskDetail', { taskId: task.id });
   };
 
   if (loading) {
@@ -69,8 +71,8 @@ const HomeScreen = () => {
 
       <FlatList
         data={filteredTasks}
-        keyExtractor={item => item.id}
-        renderItem={({item}) => (
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
           <TaskItem
             task={item}
             onPress={() => handleTaskPress(item)}
@@ -80,7 +82,9 @@ const HomeScreen = () => {
         )}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Text style={styles.emptyText}>No tasks yet. Add one to get started!</Text>
+            <Text style={styles.emptyText}>
+              No tasks yet. Add one to get started!
+            </Text>
           </View>
         }
         contentContainerStyle={
@@ -145,4 +149,3 @@ const styles = StyleSheet.create({
 });
 
 export default HomeScreen;
-
