@@ -19,7 +19,7 @@ function App(): React.JSX.Element {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      <TasksProvider children={undefined}>
+      <TasksProvider>
         <NavigationContainer>
           <Stack.Navigator
             initialRouteName="Home"
